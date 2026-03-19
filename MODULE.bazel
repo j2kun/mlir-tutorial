@@ -12,12 +12,19 @@ module(
 )
 
 # Dependencies available in BCR
-bazel_dep(name = "bazel_skylib", version = "1.7.1")
-bazel_dep(name = "rules_python", version = "1.2.0")
-bazel_dep(name = "platforms", version = "0.0.11")
-bazel_dep(name = "rules_cc", version = "0.1.1")
-bazel_dep(name = "rules_java", version = "8.12.0")
-bazel_dep(name = "protobuf", version = "30.1")
+
+bazel_dep(name = "apple_support", version = "1.24.1", repo_name = "build_bazel_apple_support")
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_java", version = "9.6.1")
+bazel_dep(name = "rules_cc", version = "0.2.17")
+bazel_dep(name = "protobuf", version = "31.1", repo_name = "com_google_protobuf")
+bazel_dep(name = "rules_android", version = "0.6.6")
+bazel_dep(name = "rules_foreign_cc", version = "0.15.1")
+bazel_dep(name = "rules_python", version = "1.6.3")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+bazel_dep(name = "zlib-ng", version = "2.0.7", repo_name = "llvm_zlib")
+bazel_dep(name = "zstd", version = "1.5.7", repo_name = "llvm_zstd")
 bazel_dep(name = "rules_proto", version = "7.1.0")
 bazel_dep(name = "rules_pkg", version = "1.1.0")
 bazel_dep(name = "re2", version = "2024-07-02.bcr.1")
@@ -29,7 +36,6 @@ bazel_dep(name = "pcre2", version = "10.46-DEV")
 bazel_dep(name = "glpk", version = "5.0.bcr.4")
 bazel_dep(name = "bliss", version = "0.73")
 bazel_dep(name = "scip", version = "9.2.0.bcr.3")
-bazel_dep(name = "zlib-ng", version = "2.0.7")
 
 # Hedron's Compile Commands Extractor for Bazel
 # https://github.com/hedronvision/bazel-compile-commands-extractor
@@ -46,8 +52,6 @@ git_override(
 mlir_tutorial_deps = use_extension("//:extensions.bzl", "mlir_tutorial_deps")
 use_repo(mlir_tutorial_deps, 
     "llvm-raw", 
-    "llvm_zstd", 
-    "llvm_zlib"
 )
 
 # The subset of LLVM backend targets that should be compiled
@@ -58,7 +62,6 @@ _LLVM_TARGETS = [
     # depends on the //llvm:NVPTXCodeGen target, which is not defined unless this
     # is included. @j2kun asked the LLVM maintiners for tips on how to fix this,
     # see https://github.com/llvm/llvm-project/issues/63135
-    "NVPTX",
     # Needed for Apple M1 targets, see
     # https://github.com/j2kun/mlir-tutorial/issues/11
     "AArch64",
