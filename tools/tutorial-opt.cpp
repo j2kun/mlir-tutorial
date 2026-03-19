@@ -40,14 +40,14 @@ void polyToLLVMPipelineBuilder(mlir::OpPassManager &manager) {
   manager.addPass(mlir::createConvertLinalgToLoopsPass());
 
   // Needed to lower memref.subview
-  manager.addPass(mlir::memref::createExpandStridedMetadataPass());
+  // manager.addPass(mlir::memref::createExpandStridedMetadataPass());
 
   manager.addPass(mlir::createSCFToControlFlowPass());
   manager.addPass(mlir::createConvertControlFlowToLLVMPass());
   manager.addPass(mlir::createArithToLLVMConversionPass());
   manager.addPass(mlir::createConvertFuncToLLVMPass());
-  manager.addPass(mlir::createFinalizeMemRefToLLVMConversionPass());
-  manager.addPass(mlir::createReconcileUnrealizedCastsPass());
+  // manager.addPass(mlir::createFinalizeMemRefToLLVMConversionPass());
+  // manager.addPass(mlir::createReconcileUnrealizedCastsPass());
 
   // Cleanup
   manager.addPass(mlir::createCanonicalizerPass());

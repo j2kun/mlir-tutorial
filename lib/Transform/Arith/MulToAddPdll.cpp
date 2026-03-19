@@ -41,7 +41,7 @@ struct MulToAddPdll : impl::MulToAddPdllBase<MulToAddPdll> {
     mlir::RewritePatternSet patterns(&getContext());
     populateGeneratedPDLLPatterns(patterns);
     registerNativeConstraints(patterns);
-    (void)applyPatternsAndFoldGreedily(getOperation(), std::move(patterns));
+    (void)applyPatternsGreedily(getOperation(), std::move(patterns));
   }
 };
 
